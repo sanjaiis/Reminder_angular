@@ -1,0 +1,19 @@
+:host{display:block}
+.card{width:360px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.08);background:#fff}
+.card-header{background:linear-gradient(90deg,#ff6b6b,#ff4ecf);padding:12px 16px}
+.card-body{padding:16px}
+.controls{display:flex;gap:8px;margin-bottom:12px}
+.controls input[type=search]{flex:1;padding:8px;border-radius:6px;border:1px solid #ddd}
+.controls select{padding:8px;border-radius:6px;border:1px solid #ddd}
+.list{list-style:none;padding:0;margin:0 0 12px 0;max-height:220px;overflow:auto}
+.list-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f2f2f2}
+.content{flex:1;display:flex;justify-content:space-between;align-items:center}
+.title{font-weight:600}
+.title.completed{text-decoration:line-through;opacity:0.6}
+.meta{color:#666;font-size:0.9rem}
+.meta.overline{text-decoration:overline;color:#999}
+.actions button{margin-left:8px;background:transparent;border:0;color:#007bff;cursor:pointer}
+.add-form{display:flex;flex-direction:column;gap:8px}
+.add-form input,.add-form textarea{padding:8px;border-radius:6px;border:1px solid #ddd}
+.form-actions{display:flex;gap:8px}
+.form-actions button{flex:1;padding:10px;border-radius:8px;border:0;background:#0a63ff;color:#fff}

@@ -1,0 +1,40 @@
+<section class="card" aria-labelledby="reminder-heading">
+  <header class="card-header">
+    <h2 id="reminder-heading">Current Time: {{ currentTime }}</h2>
+  </header>
+
+  <div class="card-body">
+    <div class="controls">
+      <input type="search" placeholder="Search reminders" [(ngModel)]="query" aria-label="Search reminders" />
+      <select [(ngModel)]="sortOrder" aria-label="Sort reminders">
+        <option value="createdDesc">Newest</option>
+        <option value="createdAsc">Oldest</option>
+        <option value="timeAsc">Time ↑</option>
+        <option value="timeDesc">Time ↓</option>
+      </select>
+    </div>
+
+    <ul class="list" role="list">
+      <li *ngFor="let item of filtered" class="list-item">
+        <div class="content">
+          <div class="title" [class.completed]="item.completed">{{ item.title }}</div>
+          <div class="meta" [class.overline]="isPast(item.time)">{{ item.time || '--:--' }}</div>
+        </div>
+        <div class="actions">
+          <button (click)="edit(item)">Edit</button>
+          <button (click)="remove(item.id)" aria-label="Delete reminder">Delete</button>
+        </div>
+      </li>
+    </ul>
+
+    <form (ngSubmit)="editingId ? saveEdit() : submit()" class="add-form">
+      <input name="title" placeholder="Enter reminder" [(ngModel)]="title" required />
+      <input name="time" type="time" [(ngModel)]="time" />
+      <textarea name="notes" placeholder="Notes (optional)" [(ngModel)]="notes"></textarea>
+      <div class="form-actions">
+        <button type="submit">{{ editingId ? 'Save' : 'Add Reminder' }}</button>
+        <button type="button" (click)="clearForm()">Clear</button>
+      </div>
+    </form>
+  </div>
+</section>
